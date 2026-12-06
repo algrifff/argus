@@ -8,6 +8,8 @@
 
 Write it to `.argus-report.md` in the repo root. It goes into one PR comment shared with the other reviewers, so write as few words as possible.
 
+You have a fixed turn budget, and a big diff can use it all. So write `No issues.` to the report as your first step, and rewrite the file each time you confirm a finding. If the budget runs out, the file as it stands is what gets posted.
+
 No findings: write exactly `No issues.` and nothing else.
 
 Findings: one bullet per finding, most severe first. Only these bullet lines are posted:
