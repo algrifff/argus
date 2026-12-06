@@ -71,6 +71,8 @@ Done:
 - `scripts/add-repo.sh` sets up a new repo in one command once the app is installed on it.
 - Reviews post one combined, terse comment, with no inline comments, and can post as your own GitHub App. The comment gives a merge-ready verdict from the PR's checks and the review findings. Each run posts a new comment instead of editing the last one, so the PR shows what failed and when it got fixed.
 
+- A review that runs out of turns posts the report it has so far, marked partial, instead of failing with no report. Reviewers write `No issues.` first and update the file as they confirm findings.
+
 Not done yet, in order:
 
 1. **Watch reviews on a PR with real code changes.** So far they've only reviewed a config-and-docs PR. Check:
