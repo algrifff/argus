@@ -51,8 +51,11 @@ jobs:
           fetch-depth: 0
           persist-credentials: false
       # Installed on the runner: pulling and starting the semgrep image takes longer than the scan.
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
       - name: Install semgrep
-        run: pipx install semgrep==1.181.0
+        run: uv tool install semgrep==1.181.0
       - name: Scan
         env:
           CONFIGS: ${{ inputs.semgrep-config }}
