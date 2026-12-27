@@ -45,12 +45,14 @@ jobs:
     name: code patterns (semgrep)
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    container: semgrep/semgrep:1.181.0
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
           persist-credentials: false
+      # Installed on the runner: pulling and starting the semgrep image takes longer than the scan.
+      - name: Install semgrep
+        run: pipx install semgrep==1.181.0
       - name: Scan
         env:
           CONFIGS: ${{ inputs.semgrep-config }}
@@ -63,7 +65,6 @@ jobs:
           # first parent. pull_request.base.sha can be older, and then anything merged to the
           # base since would count as the PR's.
           if [ "$IS_PR" = true ]; then
-            git config --global --add safe.directory "$PWD"
             set -- "$@" --baseline-commit "$(git rev-parse HEAD^1)"
           fi
           semgrep scan "$@" --error --metrics off
